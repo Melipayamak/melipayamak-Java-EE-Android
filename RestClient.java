@@ -12,15 +12,7 @@ import org.json.JSONObject;
 
 public class RestClient {
 
-    private final String endpoint = "https://rest.payamak-panel.com/api/SendSMS/";
-
-    private final String sendOp = "SendSMS";
-    private final String sendByBaseNumber="BaseServiceNumber";
-    private final String getDeliveryOp = "GetDeliveries2";
-    private final String getMessagesOp = "GetMessages";
-    private final String getCreditOp = "GetCredit";
-    private final String getBasePriceOp = "GetBasePrice";
-    private final String getUserNumbersOp = "GetUserNumbers";
+    private final String SEND_EP = "https://rest.payamak-panel.com/api/SendSMS/";
 
     private String UserName;
     private String Password;
@@ -32,6 +24,10 @@ public class RestClient {
     }
 
     private String makeRequest(URL url, Hashtable<String, Object> values) throws IOException {
+
+        values.put("username", UserName);
+        values.put("password", Password);
+
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("POST");
 
@@ -85,38 +81,32 @@ public class RestClient {
     public String Send(String to, String from, String message, boolean isflash) throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
         values.put("to" , to);
         values.put( "from" , from);
         values.put("text" , message);
         values.put("isFlash" , isflash);
 
-        URL url = new URL(endpoint + sendOp);
+        URL url = new URL(SEND_EP + "SendSMS");
         return makeRequest(url, values);
     }
 
     public String SendByBaseNumber(String text, String to, long bodyId) throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
         values.put("to" , to);
         values.put("text" , text);
         values.put("bodyId" , bodyId);
 
-        URL url = new URL(endpoint + sendByBaseNumber);
+        URL url = new URL(SEND_EP + "BaseServiceNumber");
         return makeRequest(url, values);
     }
 
     public String GetDelivery(long recid) throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
         values.put("recID" , recid);
 
-        URL url = new URL(endpoint + getDeliveryOp);
+        URL url = new URL(SEND_EP + "GetDeliveries2");
         return makeRequest(url, values);
     }
 
@@ -124,44 +114,36 @@ public class RestClient {
     public String GetMessages(int location, String from, String index, int count) throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
         values.put("Location", location);
         values.put("From", from);
         values.put("Index", index);
         values.put("Count", count);
 
-        URL url = new URL(endpoint + getMessagesOp);
+        URL url = new URL(SEND_EP + "GetMessages");
         return makeRequest(url, values);
     }
 
     public String GetCredit() throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
 
-        URL url = new URL(endpoint + getCreditOp);
+        URL url = new URL(SEND_EP + "GetCredit");
         return makeRequest(url, values);
     }
 
     public String GetBasePrice() throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
 
-        URL url = new URL(endpoint + getBasePriceOp);
+        URL url = new URL(SEND_EP + "GetBasePrice");
         return makeRequest(url, values);
     }
 
     public String GetUserNumbers() throws IOException {
 
         Hashtable<String, Object> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
 
-        URL url = new URL(endpoint + getUserNumbersOp);
+        URL url = new URL(SEND_EP + "GetUserNumbers");
         return makeRequest(url, values);
     }
 

@@ -12,18 +12,11 @@ import java.net.URL;
 import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Hashtable;
+import org.json.JSONObject;
 
 public class RestClientAsync extends AsyncTask<MPRestTaskParams, Integer, String> {
 
-    private final String endpoint = "https://rest.payamak-panel.com/api/SendSMS/";
-
-    private final String sendOp = "SendSMS";
-    private final String sendByBaseNumber="BaseServiceNumber";
-    private final String getDeliveryOp = "GetDeliveries2";
-    private final String getMessagesOp = "GetMessages";
-    private final String getCreditOp = "GetCredit";
-    private final String getBasePriceOp = "GetBasePrice";
-    private final String getUserNumbersOp = "GetUserNumbers";
+    private final String SEND_EP = "https://rest.payamak-panel.com/api/SendSMS/";
 
     private String UserName;
     private String Password;
@@ -54,10 +47,16 @@ public class RestClientAsync extends AsyncTask<MPRestTaskParams, Integer, String
         try {
             conn.setDoOutput(true);
             conn.setChunkedStreamingMode(0);
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
 
             //consider encoding
             OutputStreamWriter writer = new OutputStreamWriter(conn.getOutputStream());
-            writer.write(getPostParamString(params[0].values));
+            // writer.write(getPostParamString(params[0].values));
+            Hashtable<String, Object> values = new Hashtable<>(params[0].values);
+            values.put("username", UserName);
+            values.put("password", Password);
+
+            writer.write(new JSONObject(values).toString());
             writer.flush();
             writer.close();
 
@@ -76,19 +75,19 @@ public class RestClientAsync extends AsyncTask<MPRestTaskParams, Integer, String
         return String.valueOf(result);
     }
 
-    private static String getPostParamString(Hashtable<String, String> params) {
-        if(params.size() == 0)
-            return "";
+    // private static String getPostParamString(Hashtable<String, String> params) {
+    //     if(params.size() == 0)
+    //         return "";
 
-        StringBuffer buf = new StringBuffer();
-        Enumeration<String> keys = params.keys();
-        while(keys.hasMoreElements()) {
-            buf.append(buf.length() == 0 ? "" : "&");
-            String key = keys.nextElement();
-            buf.append(key).append("=").append(params.get(key));
-        }
-        return buf.toString();
-    }
+    //     StringBuffer buf = new StringBuffer();
+    //     Enumeration<String> keys = params.keys();
+    //     while(keys.hasMoreElements()) {
+    //         buf.append(buf.length() == 0 ? "" : "&");
+    //         String key = keys.nextElement();
+    //         buf.append(key).append("=").append(params.get(key));
+    //     }
+    //     return buf.toString();
+    // }
 
 
 
@@ -98,84 +97,70 @@ public class RestClientAsync extends AsyncTask<MPRestTaskParams, Integer, String
 
     public void Send(String to, String from, String message, boolean isflash) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("to" , to);
         values.put( "from" , from);
         values.put("text" , message);
         values.put("isFlash" , String.valueOf(isflash));
 
-        URL url = new URL(endpoint + sendOp);
+        URL url = new URL(SEND_EP + "SendSMS");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
     public void SendByBaseNumber(String text, String to, long bodyId) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("to" , to);
         values.put("text" , text);
         values.put("bodyId" , String.valueOf(bodyId));
 
-        URL url = new URL(endpoint + sendByBaseNumber);
+        URL url = new URL(SEND_EP + "BaseServiceNumber");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
     public void GetDelivery(long recid) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("recID" , String.valueOf(recid));
 
-        URL url = new URL(endpoint + getDeliveryOp);
+        URL url = new URL(SEND_EP + "GetDeliveries2");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
 
     public void GetMessages(int location, String from, String index, int count) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("Location", String.valueOf(location));
         values.put("From", from);
         values.put("Index", index);
         values.put("Count", String.valueOf(count));
 
-        URL url = new URL(endpoint + getMessagesOp);
+        URL url = new URL(SEND_EP + "GetMessages");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
     public void GetCredit() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
 
-        URL url = new URL(endpoint + getCreditOp);
+        URL url = new URL(SEND_EP + "GetCredit");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
     public void GetBasePrice() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
 
-        URL url = new URL(endpoint + getBasePriceOp);
+        URL url = new URL(SEND_EP + "GetBasePrice");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
     public void GetUserNumbers() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
-        values.put("username", UserName);
-        values.put("password", Password);
+        Hashtable<String, Object> values = new Hashtable<>();
 
-        URL url = new URL(endpoint + getUserNumbersOp);
+        URL url = new URL(SEND_EP + "GetUserNumbers");
         execute(new MPRestTaskParams[]{new MPRestTaskParams(url, values)});
     }
 
@@ -185,9 +170,9 @@ public class RestClientAsync extends AsyncTask<MPRestTaskParams, Integer, String
 
 class MPRestTaskParams{
     URL url;
-    Hashtable<String, String> values;
+    Hashtable<String, Object> values;
 
-    MPRestTaskParams(URL _url, Hashtable<String, String> _values){
+    MPRestTaskParams(URL _url, Hashtable<String, Object> _values){
         url = _url;
         values = _values;
     }
