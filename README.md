@@ -1,5 +1,13 @@
 # melipayamak Java EE for Android
 
+![Android](https://img.shields.io/badge/Android-SDK-3DDC84?logo=android&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Kotlin](https://img.shields.io/badge/Kotlin-compatible-7F52FF?logo=kotlin&logoColor=white)
+![Java](https://img.shields.io/badge/Java-compatible-ED8B00?logo=openjdk&logoColor=white)
+![Android API](https://img.shields.io/badge/API-15%2B-3DDC84?logo=android&logoColor=white)
+![Gradle](https://img.shields.io/badge/build-Gradle-02303A?logo=gradle&logoColor=white)
+
+
 <div dir='rtl'>
 
 ### معرفی وب سرویس ملی پیامک
