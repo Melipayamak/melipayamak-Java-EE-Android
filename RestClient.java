@@ -8,6 +8,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Enumeration;
 import java.util.Hashtable;
+import org.json.JSONObject;
 
 public class RestClient {
 
@@ -30,7 +31,7 @@ public class RestClient {
         Password = password;
     }
 
-    private String makeRequest(URL url, Hashtable<String, String> values) throws IOException {
+    private String makeRequest(URL url, Hashtable<String, Object> values) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("POST");
 
@@ -40,10 +41,11 @@ public class RestClient {
         try {
             conn.setDoOutput(true);
             conn.setChunkedStreamingMode(0);
-
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             //consider encoding
             OutputStreamWriter writer = new OutputStreamWriter(conn.getOutputStream());
-            writer.write(getPostParamString(values));
+            // writer.write(getPostParamString(values));
+            writer.write(new JSONObject(values).toString());
             writer.flush();
             writer.close();
 
@@ -60,19 +62,19 @@ public class RestClient {
         return String.valueOf(result);
     }
 
-    private static String getPostParamString(Hashtable<String, String> params) {
-        if(params.size() == 0)
-            return "";
+    // private static String getPostParamString(Hashtable<String, Object> params) {
+    //     if(params.size() == 0)
+    //         return "";
 
-        StringBuffer buf = new StringBuffer();
-        Enumeration<String> keys = params.keys();
-        while(keys.hasMoreElements()) {
-            buf.append(buf.length() == 0 ? "" : "&");
-            String key = keys.nextElement();
-            buf.append(key).append("=").append(params.get(key));
-        }
-        return buf.toString();
-    }
+    //     StringBuffer buf = new StringBuffer();
+    //     Enumeration<String> keys = params.keys();
+    //     while(keys.hasMoreElements()) {
+    //         buf.append(buf.length() == 0 ? "" : "&");
+    //         String key = keys.nextElement();
+    //         buf.append(key).append("=").append(String.valueOf(params.get(key)));
+    //     }
+    //     return buf.toString();
+    // }
 
 
 
@@ -82,13 +84,13 @@ public class RestClient {
 
     public String Send(String to, String from, String message, boolean isflash) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
         values.put("to" , to);
         values.put( "from" , from);
         values.put("text" , message);
-        values.put("isFlash" , String.valueOf(isflash));
+        values.put("isFlash" , isflash);
 
         URL url = new URL(endpoint + sendOp);
         return makeRequest(url, values);
@@ -96,12 +98,12 @@ public class RestClient {
 
     public String SendByBaseNumber(String text, String to, long bodyId) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
         values.put("to" , to);
         values.put("text" , text);
-        values.put("bodyId" , String.valueOf(bodyId));
+        values.put("bodyId" , bodyId);
 
         URL url = new URL(endpoint + sendByBaseNumber);
         return makeRequest(url, values);
@@ -109,10 +111,10 @@ public class RestClient {
 
     public String GetDelivery(long recid) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
-        values.put("recID" , String.valueOf(recid));
+        values.put("recID" , recid);
 
         URL url = new URL(endpoint + getDeliveryOp);
         return makeRequest(url, values);
@@ -121,13 +123,13 @@ public class RestClient {
 
     public String GetMessages(int location, String from, String index, int count) throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
-        values.put("Location", String.valueOf(location));
+        values.put("Location", location);
         values.put("From", from);
         values.put("Index", index);
-        values.put("Count", String.valueOf(count));
+        values.put("Count", count);
 
         URL url = new URL(endpoint + getMessagesOp);
         return makeRequest(url, values);
@@ -135,7 +137,7 @@ public class RestClient {
 
     public String GetCredit() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
 
@@ -145,7 +147,7 @@ public class RestClient {
 
     public String GetBasePrice() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
 
@@ -155,7 +157,7 @@ public class RestClient {
 
     public String GetUserNumbers() throws IOException {
 
-        Hashtable<String, String> values = new Hashtable<>();
+        Hashtable<String, Object> values = new Hashtable<>();
         values.put("username", UserName);
         values.put("password", Password);
 
